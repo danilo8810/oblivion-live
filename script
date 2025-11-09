@@ -1,0 +1,23 @@
+#!/bin/bash
+# Script: replace-debian.sh
+# Propósito: reemplazar "debian" por "debian" en todos los archivos de un directorio
+
+# Comprobar que el usuario pasó un directorio
+if [ -z "$1" ]; then
+    echo "Uso: $0 <directorio>"
+    exit 1
+fi
+
+DIR="$1"
+
+# Buscar y reemplazar "debian" por "debian" (ignorando mayúsculas)
+# -i hace reemplazo in-place
+# -r para expresiones regulares
+# --binary-files=text evita errores con archivos binarios
+grep -rl --binary-files=text "debian" "$DIR" | while read -r file; do
+    sed -i 's/debian/debian/gI' "$file"
+    echo "Actualizado: $file"
+done
+
+echo "Reemplazo completado en todos los archivos de $DIR."
+
